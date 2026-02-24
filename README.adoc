@@ -1,0 +1,45 @@
+== DrohnFH IBUS Receiver Emulator
+
+This project implements a mock IBUS receiver for testing flight controller firmware.
+
+=== Prerequisites
+
+* STM32 Nucleo32
+* Nucleo Click Shield
+
+=== Quick Start
+
+First connect the Nucleo32 to the Nucleo Click Shield.
+
+Copy one of the binaries in the folder `stm32/binaries` to the Nucleo appearing as a removable drive:
+
+* `nucleo-ibus-receiver-emulator-ascii_debug_output.bin`: Generates human readable debug output on the Nucleo's USB UART.
+* `nucleo-ibus-receiver-emulator-raw_debug_output.bin`: Replicates the raw IBUS data on the Nucleo's USB UART.
+* `nucleo-ibus-receiver-emulator-no_debug_output.bin`: No debug output, only IBUS data via the Click Shield `TX` pin port.
+
+Connect an IBUS-capable device to the Click Shield `TX` pin (and `GND`).
+
+The following actions are supported:
+
+* Turning the potentiometer changes the throttle value (channel 3) between 1000 and 2000.
+* Pushing the button toggles the AUX1/ARM value (channel 5) between 1000 and 2000.
+
+[IMPORTANT]
+===========
+
+Choosing debug output changes the temporal behavior of the emulator:
+
+* ASCII Debug output: ca. 18 ms gap between messages
+* Raw Debug output and no debug output: ca. 7.2 ms gap between messages
+===========
+
+=== Acknowledgement
+
+This work was supported by the City of Vienna via the project 
+_Stadt Wien Kompetenzteam für Drohnentechnik in der Fachhochschulausbildung_,
+MA23 Projekt Nr. 35-02.
+
+[grid="none",frame="none"]
+|====
+| image:docs/drohnfh_logo_80.png[] | image:docs/ma23_80.png[] | image:docs/fhtw_80.png[]
+|====
