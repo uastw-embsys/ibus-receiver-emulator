@@ -1,0 +1,78 @@
+<!--
+    Author: Christian Fibich <fibich@technikum-wien.at>
+            Stadt Wien Kompetenzteam für Drohnentechnik in der Fachhochschulausbildung
+            Kompetenzfeld Embedded Systems
+            Fachhochschule Technikum Wien
+    
+    Date:   2024-09-26
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+.visualize-button {
+    background-image: linear-gradient(to right, #8AB127 0%, #13689B  51%, #8AB127  120%);
+    margin: 10px;
+    padding: 15px 60px;
+    transition: 0.2s;
+    box-shadow: 0 3px 2px #444;
+    background-size: 200% auto;
+    border-radius: 24px;
+    display: block;
+    border-width: 0px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.visualize-button:hover {
+    background-position: right center;
+    box-shadow: 0 5px 2px #444 ;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.visualize-button span {
+    color: white;            
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+.qr {
+    text-align:center;
+}
+
+</style>
+
+</head>
+<body>
+<h1>WebSerial IBUS Emulator</h1>
+<br/>
+<p>This website can be used generate IBUS messages for testing flight controller implementations.</p>
+<br/>
+<br>
+<p><b>Usage</b>: Connect to a serial port (115200 8N1) for sending IBUS data by pressing the <em>Connect</em> button.</p>
+<br/>
+<p><b>Note:</b> The necessary WebSerial API is only well-supported by Google Chrome and Microsoft Edge</p>
+<br>
+<br>
+<button id="buttonConnect" onClick='buttonConnect();'><span>Connect</span></button>
+<button id="buttonReset" onClick='resetChannels();'><span>Defaults</span></button>
+<br/>
+<br/>
+<table border>
+<th colspan=2>Channel</th><th>Value</th><th>Adjust</th></tr>
+<tr><th>0</th><th>Roll</th><td><span id="channel0_value"></span><td><input type="range" min=1000 max=2000 value=1500 id="channel0" onChange="adjustChannel()" onInput="adjustChannel()"></input></td></tr>
+<tr><th>1</th><th>Pitch</th><td><span id="channel1_value"></span><td><input type="range" min=1000 max=2000 value=1500 id="channel1" onInput="adjustChannel()"></input></td></tr>
+<tr><th>2</th><th>Thrust</th><td><span id="channel2_value"></span><td><input type="range" min=1000 max=2000 value=1500 id="channel2" onInput="adjustChannel()"></input></td></tr>
+<tr><th>3</th><th>Yaw</th><td><span id="channel3_value"></span><td><input type="range" min=1000 max=2000 value=1500 id="channel3" onInput="adjustChannel()"></input></td></tr>
+<tr><th>4</th><th>Aux1</th><td><span id="channel4_value"></span><td><input type="range" min=1000 max=2000 value=1500 id="channel4" onInput="adjustChannel()"></input></td></tr>
+<tr><th>5</th><th>Aux2</th><td><span id="channel5_value"></span><td><input type="range" min=1000 max=2000 value=1500 id="channel5" onInput="adjustChannel()"></input></td></tr>
+</table>
+<br/>
+<br>
+<br>
+</body>
+<script type="text/javascript" src="js/serial.js"/></script>
+</html>
+

@@ -1,0 +1,63 @@
+extends: default
+font:
+  catalog:
+    merge: true
+    FreeSans:
+      normal: FreeSans.ttf
+      bold: FreeSansBold.ttf
+      italic: FreeSansOblique.ttf
+      bold_italic: FreeSansBoldOblique.ttf
+    FreeMono:
+      normal: FreeMono.ttf
+      bold: FreeMonoBold.ttf
+      italic: FreeMonoOblique.ttf
+      bold_italic: FreeMonoBoldOblique.ttf
+page:
+  background_color: FFFFFF
+  layout: portrait
+  initial_zoom: FitH
+  margin: [2.5cm, 2.5cm, 2.5cm, 2.5cm]
+  # margin_inner and margin_outer keys are used for recto/verso print margins when media=prepress
+  margin_inner: 2cm
+  margin_outer: 2cm
+  size: A4
+base:
+  font_family: FreeSans
+  font_color: 000000
+  line_height: 1.25
+code:
+  font_family: FreeMono
+  font_color: 000000
+codespan:
+  font_color: 000000
+  font_family: FreeMono
+  font_style: bold
+  background_color: ddd
+  
+title_page:
+  text_align: left
+  background_image: image:fhtw_cover.svg[]
+  logo:
+  
+    top: 80%
+    image: image:logox.svg[]
+  subtitle:
+    top: 20%
+    margin_top: -192
+    font_size: 16
+    font_style: normal
+    line_height: 1.25
+  title:
+    top: 25%
+    font_size: $heading_h1_font_size
+    font_color: 000000
+    font_style: bold
+    line_height: 1
+  authors:
+    margin-top: 400
+    font_size: 16
+    font_color: 000000
+    line_height: 1.1
+    
+  revision:
+    margin_top: $base_font_size * 1.1

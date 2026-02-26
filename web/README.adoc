@@ -1,0 +1,9 @@
+== WebSerial Version
+
+This WebSerial Version can be used by opening the HTML file in a browser.
+
+It is also hosted via the following web page:
+
+https://embsys.technikum-wien.at/projects/drohnfh/ibus-receiver-emulator/ibus-receiver-emulator.php
+
+
